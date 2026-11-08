@@ -23,9 +23,8 @@ This module provides `TokenTemplateField`, a custom form field for the Silverstr
 
 ## Requirements
 
-- PHP ^8.1
-- Silverstripe Framework ^6
-- Silverstripe Admin ^3
+- PHP version constraint: `^8.1`
+- SilverStripe versions: Framework `^6` and Admin `^3`
 
 ## Installation
 
@@ -41,6 +40,10 @@ vendor/bin/sake dev/build flush=all
 ```
 
 ## Usage
+
+### Configuration
+
+Configure each field instance using the available tokens and the options described below.
 
 ### Basic usage
 
@@ -125,14 +128,13 @@ Use the static `parse()` method to replace `{key}` placeholders in a template st
 use Clesson\Silverstripe\TokenTemplateField\Forms\TokenTemplateField;
 
 $result = TokenTemplateField::parse(
-    'Hello {firstname} {lastname}, your order {orderId} is ready!',
+    'Your {product} order {orderId} is ready!',
     [
-        'firstname' => 'Max',
-        'lastname'  => 'Mustermann',
-        'orderId'   => '12345',
+        'product' => 'Book',
+        'orderId' => '12345',
     ]
 );
-// → "Hello Max Mustermann, your order 12345 is ready!"
+// → "Your Book order 12345 is ready!"
 ```
 
 Placeholders that are not present in the values array remain unchanged in the output.
@@ -156,7 +158,7 @@ Placeholders that are not present in the values array remain unchanged in the ou
 The field stores a plain `Varchar`-compatible string. Free text is stored as-is, predefined tokens are wrapped in curly braces:
 
 ```
-Hello {firstname} {lastname}, your order {orderId} is ready!
+Your {product} order {orderId} is ready!
 ```
 
 ## License

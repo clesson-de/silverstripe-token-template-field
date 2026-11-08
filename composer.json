@@ -17,6 +17,14 @@
         "expose": [
             "client/dist"
         ]
+    },
+    "require-dev": {
+        "clesson-de/silverstripe-codeguard": "*"
+    },
+    "config": {
+        "allow-plugins": {
+            "composer/installers": true,
+            "silverstripe/vendor-plugin": true
+        }
     }
 }
-

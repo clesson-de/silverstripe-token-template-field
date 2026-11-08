@@ -4,9 +4,13 @@
 # Node dependencies
 node_modules/
 
+# Composer dependencies and generated web resources
+vendor/
+public/
+composer.lock
+
 # Build artifacts
 *.log
 
 # OS files
 .DS_Store
-
