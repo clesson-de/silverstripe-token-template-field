@@ -14,3 +14,7 @@ composer.lock
 
 # OS files
 .DS_Store
+
+# Operating-system metadata
+Thumbs.db
+desktop.ini
