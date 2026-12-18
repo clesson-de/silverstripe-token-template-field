@@ -1,0 +1,4 @@
+fr:
+  Clesson\Silverstripe\TokenTemplateField\Forms\TokenTemplateField:
+    ADD_TOKEN: 'Ajouter un jeton'
+    REMOVE_TOKEN: 'Supprimer le jeton'

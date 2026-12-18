@@ -10,6 +10,7 @@ $.entwine('ss', function ($) {
     onadd() {
       const el = this[0];
       const availableTokens = JSON.parse(el.dataset.availableTokens || '{}');
+      const labels = JSON.parse(el.dataset.labels || '{}');
       const initialValue = el.dataset.value || '';
       const isReadonly = el.dataset.readonly === '1';
       const isDisabled = el.dataset.disabled === '1';
@@ -28,6 +29,7 @@ $.entwine('ss', function ($) {
       root.render(
         <TokenTemplateField
           availableTokens={availableTokens}
+          labels={labels}
           initialValue={initialValue}
           readonly={isReadonly}
           disabled={isDisabled}

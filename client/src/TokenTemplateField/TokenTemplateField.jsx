@@ -32,7 +32,7 @@ function serialize(tokens) {
     .join('');
 }
 
-export default function TokenTemplateField({ availableTokens, initialValue, onChange, readonly = false, disabled = false, showFreeText = true, colorful = false }) {
+export default function TokenTemplateField({ availableTokens, labels = {}, initialValue, onChange, readonly = false, disabled = false, showFreeText = true, colorful = false }) {
   const locked = readonly || disabled;
   const [tokens, setTokens] = useState(() => parseValue(initialValue));
   const [selectedTokenId, setSelectedTokenId] = useState(null);
@@ -183,6 +183,7 @@ export default function TokenTemplateField({ availableTokens, initialValue, onCh
             key={token.id}
             token={token}
             label={getLabel(token)}
+            removeLabel={labels.removeToken || 'Remove token'}
             locked={locked}
             colorful={colorful}
             colorIndex={getColorIndex(token)}
@@ -206,7 +207,8 @@ export default function TokenTemplateField({ availableTokens, initialValue, onCh
             type="button"
             className={`token-template-field__toggle-btn${controlsOpen ? ' token-template-field__toggle-btn--open' : ''}`}
             onClick={() => setControlsOpen((prev) => !prev)}
-            aria-label="Toggle token controls"
+            aria-label={labels.addToken || 'Add token'}
+            title={labels.addToken || 'Add token'}
           >
             <svg width="14" height="14" viewBox="0 0 24 24">
               <polyline points="6 9 12 15 18 9" />

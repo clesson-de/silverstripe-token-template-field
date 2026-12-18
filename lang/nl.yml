@@ -1,0 +1,4 @@
+nl:
+  Clesson\Silverstripe\TokenTemplateField\Forms\TokenTemplateField:
+    ADD_TOKEN: 'Token toevoegen'
+    REMOVE_TOKEN: 'Token verwijderen'

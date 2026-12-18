@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Clesson\Silverstripe\TokenTemplateField\Forms;
 
 use SilverStripe\Forms\FormField;
+use SilverStripe\ORM\FieldType\DBHTMLText;
 use SilverStripe\View\Requirements;
 
 /**
@@ -109,6 +110,19 @@ class TokenTemplateField extends FormField
     }
 
     /**
+     * Returns the translated texts of the JavaScript component as a JSON string for the template.
+     *
+     * @return string
+     */
+    public function getLabelsJSON(): string
+    {
+        return json_encode([
+            'addToken' => _t(__CLASS__ . '.ADD_TOKEN', 'Add token'),
+            'removeToken' => _t(__CLASS__ . '.REMOVE_TOKEN', 'Remove token'),
+        ], JSON_UNESCAPED_UNICODE);
+    }
+
+    /**
      * Enables or disables the free text token (ABC) button.
      *
      * @param bool $show
@@ -192,7 +206,8 @@ class TokenTemplateField extends FormField
         $attributes = parent::getAttributes();
 
         $attributes['data-available-tokens'] = $this->getAvailableTokensJSON();
-        $attributes['data-value'] = $this->Value();
+        $attributes['data-value'] = $this->getValue();
+        $attributes['data-labels'] = $this->getLabelsJSON();
         $attributes['data-field-name'] = $this->getName();
         $attributes['data-show-free-text'] = $this->showFreeText ? '1' : '0';
         $attributes['data-readonly'] = $this->isReadonly() ? '1' : '0';
@@ -231,7 +246,7 @@ class TokenTemplateField extends FormField
     /**
      * @inheritdoc
      */
-    public function Field($properties = [])
+    public function Field($properties = []): DBHTMLText
     {
         Requirements::javascript('clesson-de/silverstripe-token-template-field:client/dist/tokentemplatefield.js');
         Requirements::css('clesson-de/silverstripe-token-template-field:client/dist/tokentemplatefield.css');

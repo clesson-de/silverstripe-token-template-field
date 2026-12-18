@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 export default function Token({
   token,
   label,
+  removeLabel,
   locked = false,
   colorful = false,
   colorIndex = -1,
@@ -135,7 +136,7 @@ export default function Token({
           type="button"
           className="token-template-field__token-remove"
           onClick={handleRemoveClick}
-          aria-label="Remove"
+          aria-label={removeLabel}
         >
           ×
         </button>

@@ -590,6 +590,7 @@
 	function Token(_ref) {
 	  var token = _ref.token,
 	    label = _ref.label,
+	    removeLabel = _ref.removeLabel,
 	    _ref$locked = _ref.locked,
 	    locked = _ref$locked === void 0 ? false : _ref$locked,
 	    _ref$colorful = _ref.colorful,
@@ -695,7 +696,7 @@
 	    type: "button",
 	    className: "token-template-field__token-remove",
 	    onClick: handleRemoveClick,
-	    "aria-label": "Remove"
+	    "aria-label": removeLabel
 	  }, "\xD7"));
 	}
 
@@ -740,6 +741,8 @@
 	}
 	function TokenTemplateField(_ref) {
 	  var availableTokens = _ref.availableTokens,
+	    _ref$labels = _ref.labels,
+	    labels = _ref$labels === void 0 ? {} : _ref$labels,
 	    initialValue = _ref.initialValue,
 	    onChange = _ref.onChange,
 	    _ref$readonly = _ref.readonly,
@@ -941,6 +944,7 @@
 	      key: token.id,
 	      token: token,
 	      label: getLabel(token),
+	      removeLabel: labels.removeToken || 'Remove token',
 	      locked: locked,
 	      colorful: colorful,
 	      colorIndex: getColorIndex(token),
@@ -981,7 +985,8 @@
 	        return !prev;
 	      });
 	    },
-	    "aria-label": "Toggle token controls"
+	    "aria-label": labels.addToken || 'Add token',
+	    title: labels.addToken || 'Add token'
 	  }, /*#__PURE__*/React.createElement("svg", {
 	    width: "14",
 	    height: "14",
@@ -1018,6 +1023,7 @@
 	    onadd: function onadd() {
 	      var el = this[0];
 	      var availableTokens = JSON.parse(el.dataset.availableTokens || '{}');
+	      var labels = JSON.parse(el.dataset.labels || '{}');
 	      var initialValue = el.dataset.value || '';
 	      var isReadonly = el.dataset.readonly === '1';
 	      var isDisabled = el.dataset.disabled === '1';
@@ -1033,6 +1039,7 @@
 	      el._reactRoot = root;
 	      root.render(/*#__PURE__*/React.createElement(TokenTemplateField, {
 	        availableTokens: availableTokens,
+	        labels: labels,
 	        initialValue: initialValue,
 	        readonly: isReadonly,
 	        disabled: isDisabled,

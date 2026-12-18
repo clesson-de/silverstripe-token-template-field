@@ -1,6 +1,7 @@
 <div id="$ID"
      class="token-template-field__wrapper $extraClass"
      data-available-tokens="$AvailableTokensJSON"
+     data-labels="$LabelsJSON"
      data-field-name="$Name"
      data-value="$Value"
      data-show-free-text="$ShowFreeTextAttr"
